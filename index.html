@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pearl-TechLab</title>
-<meta name="description" content="Portfolio of MuthuRaj B, a Data Scientist, Machine Learning Engineer and Full-Stack Developer from Tamil Nadu, India.">
+<title>Pearl-TechLab | Data, AI and web development company</title>
+<meta property="og:title" content="Pearl-TechLab">
+<meta property="og:description" content="Data analytics, AI and full-stack web development from Tamil Nadu, India.">
+<meta property="og:type" content="website">
+<meta name="description" content="Pearl-TechLab builds dashboards, machine learning solutions, web applications and digital designs. Based in Tamil Nadu, India.">
 <meta name="color-scheme" content="light dark">
 <script>
 (function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
@@ -244,26 +247,47 @@ footer a{color:var(--night-ink)}
   html{scroll-behavior:auto}
   .bar span{animation:none}
 }
+
+/* company layout */
+#header{background:var(--night)}
+#header h1{color:#fff}
+#header .lede{color:var(--night-lede)}
+#header .btn-ghost{color:#fff;border-color:var(--night-line)}
+#header .btn-ghost:hover{background:#fff;color:#141414}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--brand);padding-top:18px;color:var(--ink-2)}
+.steps h3{margin-bottom:8px}.steps h3::before{content:counter(s) ". "}
+#process,#faq{background:var(--paper)}
+#about{border-top:1px solid var(--line)}
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--ink-2);margin-top:10px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;padding-bottom:28px}
+footer .cols a{display:block;text-decoration:none;padding:3px 0}
+footer .cols b{display:block;color:#fff;margin-bottom:8px}
+@media (max-width:980px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.steps,footer .cols{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="chatbot.css">
 </head>
 <body>
-<a class="skip" href="#about">Skip to content</a>
+<a class="skip" href="#services">Skip to content</a>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#header" aria-label="MR, home">
+    <a class="brand" href="#header" aria-label="Pearl-TechLab, home">
       <img src="images/Logo-PTS.png" alt="" onerror="this.style.display='none'">
       <span>Pearl-TechLab</span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navmenu"><i class="fa-solid fa-bars"></i></button>
     <nav aria-label="Main">
       <ul id="navmenu">
-        <li><a href="#about">About</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#portfolio">Work</a></li>
-        <li><a href="portfolio-index.html">Full portfolio</a></li>
-        <li><a href="#contact" class="nav-cta">Contact</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact" class="nav-cta">Get a quote</a></li>
       </ul>
     </nav>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Light / Dark"><i class="fa-solid fa-circle-half-stroke"></i></button>
@@ -274,12 +298,12 @@ footer a{color:var(--night-ink)}
 <div id="header">
   <div class="wrap hero">
     <div>
-      <span class="status"><i></i>Available for freelance projects</span>
-      <h1>Data Science & Full-Stack Engineering.</h1>
-      <p class="lede">I'm MuthuRaj, A Data Scientist and Machine Learning Engineer. I built the model, deploy it behind a FastAPI service, and ship the web app around it.</p>
+      <span class="status"><i></i>Now taking new projects</span>
+      <h1>Software and data solutions for growing businesses</h1>
+      <p class="lede">Pearl-TechLab builds dashboards, AI models and web applications, and takes them from first brief to live deployment.</p>
       <div class="hero-btns">
-        <a href="#portfolio" class="btn btn-primary">View my work</a>
-        <a href="#contact" class="btn btn-ghost">Start a project</a>
+        <a href="#portfolio" class="btn btn-primary">See our work</a>
+        <a href="#contact" class="btn btn-ghost">Discuss your project</a>
       </div>
       <ul class="stack" aria-label="Core stack">
         <li>Python</li><li>Scikit-learn</li><li>FastAPI</li><li>PostgreSQL</li><li>Power BI</li><li>PHP</li><li>AWS</li>
@@ -300,86 +324,12 @@ footer a{color:var(--night-ink)}
   </div>
 </div>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>About me</h2>
-    </div>
-    <div class="about">
-      <div>
-        <div class="photo"><img src="images/user1.png" alt="Portrait of MuthuRaj B" onerror="this.remove()"><span aria-hidden="true">MR</span></div>
-        <dl class="facts">
-          <div><dt>Based in</dt><dd>Tamil Nadu, India</dd></div>
-          <div><dt>Education</dt><dd>MCA, Anna University (2024)</dd></div>
-          <div><dt>Presently</dt><dd>Master Data Science Program, GUVI</dd></div>
-        </dl>
-      </div>
-      <div>
-        <p class="about-text">A result-driven Data Scientist and Machine Learning Engineer with strong expertise in Python, Pandas, NumPy, Scikit-learn, EDA, predictive modeling and Generative AI, complemented by full-stack development skills in PHP, JavaScript and SQL/PostgreSQL databases. With an MCA and a B.Com in Computer Applications, I combine data-driven problem-solving with business understanding: building end-to-end ML pipelines, deploying AI-powered applications with FastAPI and Streamlit, and developing scalable web solutions that turn data into real-world impact.</p>
-
-        <div class="tabs" role="tablist" aria-label="Background">
-          <button class="tab-btn active" role="tab" id="t-skills" aria-selected="true" aria-controls="skills" onclick="openTab('skills',this)">Skills</button>
-          <button class="tab-btn" role="tab" id="t-experience" aria-selected="false" aria-controls="experience" tabindex="-1" onclick="openTab('experience',this)">Experience</button>
-          <button class="tab-btn" role="tab" id="t-education" aria-selected="false" aria-controls="education" tabindex="-1" onclick="openTab('education',this)">Education</button>
-          <button class="tab-btn" role="tab" id="t-projects" aria-selected="false" aria-controls="projects" tabindex="-1" onclick="openTab('projects',this)">Projects</button>
-        </div>
-
-        <div class="tab-pane active" id="skills" role="tabpanel" aria-labelledby="t-skills">
-          <div class="skill-groups">
-            <div><h3>Data science and ML</h3><ul class="chips"><li>Python</li><li>Pandas</li><li>NumPy</li><li>Scikit-learn</li><li>Machine Learning</li><li>Deep Learning</li><li>NLP</li><li>EDA</li><li>Predictive Modeling</li></ul></div>
-            <div><h3>Analytics and BI</h3><ul class="chips"><li>SQL</li><li>PostgreSQL</li><li>Power BI</li><li>Statistical Analysis</li><li>Business Analytics</li></ul></div>
-            <div><h3>Applied AI</h3><ul class="chips"><li>Classification</li><li>Regression</li><li>Clustering</li><li>Feature Engineering</li><li>Generative AI</li></ul></div>
-            <div><h3>Full-stack and deployment</h3><ul class="chips"><li>PHP</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>FastAPI</li><li>Streamlit</li><li>AWS</li><li>Git</li><li>REST APIs</li></ul></div>
-            <div><h3>Databases</h3><ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li></ul></div>
-          </div>
-        </div>
-
-        <div class="tab-pane" id="experience" role="tabpanel" aria-labelledby="t-experience">
-          <ol class="timeline">
-            <li><time>May 2024 – July 2025</time><b>Back-End Developer</b>Kals Group of Pvt Ltd</li>
-            <li><time>Sep 2023 – Dec 2023</time><b>Junior Web Developer Intern</b>Sevika Tech Pvt Ltd</li>
-            <li><time>Dec 2019 – Nov 2021</time><b>Programming Instructor</b>NINT Institute Pvt Ltd</li>
-          </ol>
-        </div>
-
-        <div class="tab-pane" id="education" role="tabpanel" aria-labelledby="t-education">
-          <h3 class="sub">Education</h3>
-          <ul class="rows">
-            <li><span>Aug 2026</span><div>Master Data Science Program, GUVI</div></li>
-            <li><span>Sep 2022 – Jun 2024</span><div>MCA, Dhanalakshmi Srinivasan Engineering College (Anna University). CGPA 7.66</div></li>
-            <li><span>Jun 2019 – Jul 2022</span><div>B.Com (CA), SRM Trichy Arts &amp; Science College (Bharathidasan University). CGPA 8.36</div></li>
-          </ul>
-          <h3 class="sub">Certifications</h3>
-          <ul class="rows">
-            <li><span>Mar 2024</span><div>Junior Software Developer, Govt. of Tamil Nadu. Grade A</div></li>
-            <li><span>Dec 2023</span><div>Game Development (PyGame) and Data Engineering, GUVI</div></li>
-            <li><span>Nov 2021</span><div>Python, Java, SQL, NINT Institute</div></li>
-          </ul>
-        </div>
-
-        <div class="tab-pane" id="projects" role="tabpanel" aria-labelledby="t-projects">
-          <ul class="rows">
-            <li><span>Machine Learning</span><div>Zepto Smart Commerce AI & Chatbot Platform <a href="https://zepto-smart-commerce-ui.onrender.com" target="_blank" rel="noopener">View</a></div></li>
-            <li><span>Generative AI</span><div>AI Conversational Assistant <a href="https://pearl-chat-ai.onrender.com" target="_blank" rel="noopener">View</a></div></li>
-            <li><span>ML Classification</span><div>Job Acceptance Prediction System <a href="https://japs-placement-dashboard.onrender.com" target="_blank" rel="noopener">View</a></div></li>
-            <li><span>Full-stack application</span><div>Sales Monitoring System <a href="https://kals.co.in/Promotion-Item/SalesForm/SalesReport.html" target="_blank" rel="noopener">View</a></div></li>
-            <li><span>Figma</span><div>Landing page prototype <a href="https://www.figma.com/proto/v5xLNlDxDNfxWQhPfB8YlE/Untitled?page-id=24%3A19&node-id=27-164&viewport=-497%2C-524%2C0.53&t=rf3LSodqZeylewP8-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=27%3A164" target="_blank" rel="noopener">View</a></div></li>
-            <li><span>Web development</span><div>Path Solutions educational website <a href="https://pathsolution.netlify.app/" target="_blank" rel="noopener">View</a></div></li>
-            <li><span>Video production</span><div>Brand promotional video series, KALS Group <a href="https://drive.google.com/file/d/1MlP9NOXvq2hKiB2iIDOTJxlQ1SLCOSA1/view?usp=sharing" target="_blank" rel="noopener">View</a></div></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- SERVICES -->
 <section id="services">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Services</h2>
-      <p class="lede">Pick the area closest to your problem and send a short brief. I reply with questions or a plan.</p>
+      <h2>What we do</h2>
+      <p class="lede">Pick the area closest to your problem and send a short brief. We reply with questions or a plan.</p>
     </div>
     <div class="service-list" id="service-list"></div>
   </div>
@@ -389,7 +339,7 @@ footer a{color:var(--night-ink)}
 <section id="portfolio">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Live projects</h2>
+      <h2>Our work</h2>
       <p class="lede">Deployed models, data analyses, websites and design work. Each one links to a working prototype or write-up.</p>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
@@ -398,12 +348,52 @@ footer a{color:var(--night-ink)}
   </div>
 </section>
 
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How we work</h2></div>
+    <ol class="steps">
+      <li><h3>Discuss</h3>You tell us the problem, the users and the deadline.</li>
+      <li><h3>Propose</h3>We send the scope, timeline and price in writing before work starts.</li>
+      <li><h3>Build</h3>You review working versions and give feedback as we go.</li>
+      <li><h3>Launch</h3>We deploy, hand over and help you get started.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><h2>About Pearl-TechLab</h2></div>
+    <div class="about">
+      <div><div class="photo"><img src="images/user1.png" alt="MuthuRaj B, founder" onerror="this.remove()"><span aria-hidden="true">MR</span></div></div>
+      <div>
+        <p class="about-text">Pearl-TechLab is a software and data studio in Tamil Nadu, India. We combine analytics, machine learning and full-stack development, so one team can handle your data, your model and the application around it.</p>
+        <h3>MuthuRaj B, founder</h3>
+        <p class="about-text">Data Scientist and Full-Stack Developer with an MCA from Anna University. Previously a Back-End Developer at Kals Group. You work directly with him from the first call to delivery.</p>
+        <a class="btn btn-ghost" href="portfolio-index.html">View founder profile</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap faq">
+    <div class="sec-head"><h2>Common questions</h2></div>
+    <details><summary>How much does a project cost?</summary><p>It depends on scope. Send us a short brief and we reply with questions or a quote.</p></details>
+    <details><summary>Can you improve an existing website or system?</summary><p>Yes. Share the link or describe the system, and tell us what is not working.</p></details>
+    <details><summary>What should I send to get started?</summary><p>Your goal, any sample data or reference sites, and your preferred deadline.</p></details>
+    <details><summary>Do you work with clients remotely?</summary><p>Yes. We are based in Tamil Nadu and can work with you online.</p></details>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact">
   <div class="wrap contact">
     <div>
       <h2>Let's talk about your project</h2>
-      <p class="lede" style="margin-top:14px">Tell me what you're trying to build or understand. I usually reply within a day.</p>
+      <p class="lede" style="margin-top:14px">Tell us what you're trying to build or understand. We usually reply within a day.</p>
       <ul class="contact-list">
         <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:bmuthuraj2002@gmail.com">bmuthuraj2002@gmail.com</a></li>
         <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+918248978489">+91 82489 78489</a></li>
@@ -430,9 +420,13 @@ footer a{color:var(--night-ink)}
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>&copy; 2026 Pearl Tech Software Solution</span>
-    <span>Crafted by Muthuraj</span>
+  <div class="wrap" style="display:block">
+    <div class="cols">
+      <div><b>Pearl-TechLab</b>Data, AI and web development from Tamil Nadu, India.</div>
+      <div><b>Company</b><a href="#about">About</a><a href="#portfolio">Work</a><a href="#process">Process</a></div>
+      <div><b>Contact</b><a href="mailto:bmuthuraj2002@gmail.com">Email us</a><a href="tel:+918248978489">+91 82489 78489</a><a href="https://wa.me/918248978489">WhatsApp</a></div>
+    </div>
+    <span>&copy; 2026 Pearl-TechLab. All rights reserved.</span>
   </div>
 </footer>
 
@@ -459,7 +453,7 @@ const SERVICES=[
   reqLabel:'Project requirements',reqPh:'Describe your problem, dataset, or AI requirement...'},
  {id:'fullstack',icon:'fa-code',title:'Full-Stack Development',
   blurb:'Scalable, responsive web applications built end to end with PHP, JavaScript and modern databases, backed by clean development practices.',
-  sub:'Tell me about your project and let\u2019s build a scalable digital solution.',
+  sub:'Tell us about your project and let\u2019s build a scalable digital solution.',
   selLabel:'Project type',selPh:'Select a project type',
   opts:['Business Website','E-commerce Website','Portfolio Website','Web Application','Dashboard / Admin Panel','REST API / Backend','Other'],
   reqLabel:'Project requirements',reqPh:'Describe your project and requirements...'},
@@ -494,7 +488,7 @@ document.getElementById('modal-root').innerHTML=SERVICES.map(s=>`
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
         <button type="submit" class="btn btn-primary form-submit">Send request</button>
       </form>
-      <div class="success" id="success-${s.id}" role="status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><p>Request sent. A confirmation email is on its way to you. I'll contact you soon.</p></div>
+      <div class="success" id="success-${s.id}" role="status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><p>Request sent. A confirmation email is on its way to you. We'll contact you soon.</p></div>
     </div>
   </div>`).join('');
 
@@ -505,7 +499,7 @@ const PROJECTS=[
  {cat:'ai',icon:'fa-user-check',img:'work-6',tag:'ML Classification',title:'Job Acceptance Prediction System',desc:'Built an ML classification pipeline on 51.5K candidate records (Logistic Regression, Decision Tree, Random Forest), achieving 88.3% accuracy and 0.79 F1-score.',href:'https://japs-placement-dashboard.onrender.com',cta:'View prototype'},
  {cat:'ai',icon:'fa-eye',img:'work-7',tag:'Deep Learning',title:'Driver Drowsiness Detection',desc:'Developed a CNN and MobileNetV2-based deep learning system on 2.9K+ images, achieving 99.1% eye-state test accuracy across three fatigue levels.',href:'https://driver-drowsiness-dl.onrender.com',cta:'View prototype'},
  {cat:'data',icon:'fa-chart-line',img:'work-8',tag:'Data Analysis',title:'Online Food Delivery Analysis',desc:'Analyzed 100K+ orders using Python, Pandas, NumPy and PostgreSQL, applying data cleaning, IQR outlier detection and SQL/EDA to identify revenue and delivery trends.',href:'https://online-food-delivery-analysis-ler3.onrender.com',cta:'View prototype'},
- {cat:'web',icon:'fa-store',img:'work-10',tag:'E-Commerce',title:'Shopify Store, UK Marble Company',desc:'Built a custom Shopify storefront with dynamic pricing, product bundling and responsive design for a UK-based marble company. Store password: MAI',href:'https://mai-task.myshopify.com/password',cta:'View store'},
+ {cat:'web',icon:'fa-store',img:'work-10',tag:'E-Commerce',title:'Shopify Store, UK Marble Company',desc:'Built a custom Shopify storefront with dynamic pricing, product bundling and responsive design for a UK-based marble company.',href:'https://mai-task.myshopify.com/password',cta:'View store'},
  {cat:'web',icon:'fa-globe',img:'work-2',tag:'Web Development',title:'Path Solution Website',desc:'Designed and deployed a professional website, now live and shared on social media platforms.',href:'https://pathsolution.netlify.app/',cta:'View live site'},
  {cat:'web',icon:'fa-mobile-screen',img:'work-4',tag:'Android Studio',title:'Medicine Project Design',desc:'Built a medical management application for Dhanalakshmi Srinivasan Engineering College using Android Studio.',href:'https://www.linkedin.com/posts/muthuraj-b-909ab8281_data-project-medical-activity-7082014104961380352-4K4X',cta:'View project'},
  {cat:'design',icon:'fa-pen-ruler',img:'work-9',tag:'UI/UX Design',title:'Analytics Avenue Landing Page Prototype',desc:'Designed a modern, responsive landing page in Figma with strong visual hierarchy and conversion-focused sections.',href:'https://www.figma.com/proto/v5xLNlDxDNfxWQhPfB8YlE/Untitled?page-id=24%3A19&node-id=27-164&viewport=-497%2C-524%2C0.53&t=rf3LSodqZeylewP8-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=27%3A164',cta:'View prototype'},
@@ -555,20 +549,7 @@ const links=[...navmenu.querySelectorAll('a[href^="#"]')];
 const spy=new IntersectionObserver(es=>es.forEach(en=>{
   if(en.isIntersecting) links.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+en.target.id));
 }),{rootMargin:'-45% 0px -50% 0px'});
-document.querySelectorAll('#about,#services,#portfolio,#contact').forEach(s=>spy.observe(s));
-
-/* ---------- tabs ---------- */
-function openTab(id,btn){
-  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false');b.tabIndex=-1;});
-  document.getElementById(id).classList.add('active');
-  btn.classList.add('active');btn.setAttribute('aria-selected','true');btn.tabIndex=0;
-}
-document.querySelector('.tabs').addEventListener('keydown',e=>{
-  const t=[...document.querySelectorAll('.tab-btn')],i=t.indexOf(document.activeElement);
-  if(i<0||!['ArrowRight','ArrowLeft'].includes(e.key)) return;
-  const n=t[(i+(e.key==='ArrowRight'?1:t.length-1))%t.length];n.focus();n.click();
-});
+document.querySelectorAll('#services,#portfolio,#process,#about,#contact').forEach(s=>spy.observe(s));
 
 /* ---------- modals ---------- */
 let lastFocus=null;
@@ -601,7 +582,7 @@ function submitServiceForm(e,id){
       form.style.display='none';ok.style.display='block';form.reset();
       setTimeout(()=>{closeModal(id);form.style.display='block';ok.style.display='none';},4000);
     })
-    .catch(err=>{console.error('Error:',err);alert('The request could not be sent. Please try again in a minute or email me directly.');})
+    .catch(err=>{console.error('Error:',err);alert('The request could not be sent. Please try again in a minute or email us directly.');})
     .finally(()=>{btn.disabled=false;btn.textContent='Send request';});
 }
 function submitContactForm(e){
@@ -609,8 +590,8 @@ function submitContactForm(e){
   const form=e.target,msg=document.getElementById('contact-msg'),btn=form.querySelector('button[type=submit]');
   btn.disabled=true;btn.textContent='Sending...';
   fetch(SCRIPT_URL,{method:'POST',body:new FormData(form)})
-    .then(()=>{msg.className='msg ok';msg.textContent='Message sent. I\u2019ll get back to you soon.';form.reset();setTimeout(()=>{msg.textContent='';},5000);})
-    .catch(()=>{msg.className='msg err';msg.textContent='The message could not be sent. Please email me directly.';})
+    .then(()=>{msg.className='msg ok';msg.textContent='Message sent. We\u2019ll get back to you soon.';form.reset();setTimeout(()=>{msg.textContent='';},5000);})
+    .catch(()=>{msg.className='msg err';msg.textContent='The message could not be sent. Please email us directly.';})
     .finally(()=>{btn.disabled=false;btn.textContent='Send message';});
 }
 </script>
