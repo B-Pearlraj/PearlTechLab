@@ -150,6 +150,22 @@ footer b{color:#E8B54A}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{margin:0;padding:0 22px 22px 58px}
 @media(max-width:760px){.faq{grid-template-columns:1fr;gap:28px}.nav ul ul.subnav{display:flex;position:static;border:0;box-shadow:none;padding:8px 0 0 16px}}
+.svc{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+.svc-intro{position:sticky;top:104px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.eyebrow{font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.svc-intro .lede{max-width:44ch}
+#services .service-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+#services .service{flex-direction:row;align-items:flex-start;gap:24px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:32px 12px;transition:background .25s,padding .25s}
+#services .service:hover{background:var(--surface);padding-left:24px;padding-right:24px}
+.service .num{font:700 1.1rem var(--font);color:var(--brand);padding-top:4px}
+.svc-body{flex:1;display:flex;flex-direction:column;gap:12px}
+.svc-body h3{display:flex;align-items:center;gap:12px;font-size:1.35rem}.svc-body h3 i{color:var(--brand);font-size:1.1rem}
+.service .svc-body p{flex:none}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none}.tags li{font-size:.8rem;border:1px solid var(--line);border-radius:99px;padding:2px 12px;color:var(--ink-2)}
+.go{align-self:center;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:10px 18px;font-weight:600;cursor:pointer;transition:.2s}
+.service:hover .go{background:var(--brand);border-color:var(--brand);color:var(--surface)}
+@media(max-width:1000px){.svc{grid-template-columns:1fr;gap:36px}.svc-intro{position:static}#services .service-list{grid-template-columns:1fr}}
+@media(max-width:640px){#services .service{flex-wrap:wrap}.go{margin-left:48px}}
 </style>
 <link rel="stylesheet" href="chatbot.css">
 </head>
@@ -209,11 +225,15 @@ footer b{color:#E8B54A}
 <!-- SERVICES -->
 <section id="services">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>What we do</h2>
-      <p class="lede">Pick the area closest to your problem and send a short brief. We reply with questions or a plan.</p>
+    <div class="svc">
+      <div class="svc-intro">
+        <span class="eyebrow">Our services</span>
+        <h2>What we do</h2>
+        <p class="lede">Pick the area closest to your problem and send a short brief. We reply with questions or a plan.</p>
+        <a class="btn btn-primary" href="#contact">Talk to us</a>
+      </div>
+      <div class="service-list" id="service-list"></div>
     </div>
-    <div class="service-list" id="service-list"></div>
   </div>
 </section>
 
@@ -413,10 +433,13 @@ const SERVICES=[
 ];
 document.getElementById('service-list').innerHTML=SERVICES.map(s=>`
   <article class="service">
-    <i class="fa-solid ${s.icon} ic" aria-hidden="true"></i>
-    <h3>${esc(s.title)}</h3>
-    <p>${esc(s.blurb)}</p>
-    <button class="btn btn-ghost" type="button" onclick="openModal('${s.id}')">Request this service</button>
+    <span class="num">${String(SERVICES.indexOf(s)+1).padStart(2,'0')}</span>
+    <div class="svc-body">
+      <h3><i class="fa-solid ${s.icon}" aria-hidden="true"></i>${esc(s.title)}</h3>
+      <p>${esc(s.blurb)}</p>
+      <ul class="tags">${s.opts.slice(0,4).map(o=>'<li>'+esc(o)+'</li>').join('')}</ul>
+    </div>
+    <button class="go" type="button" aria-label="Request ${esc(s.title)}" onclick="openModal('${s.id}')">Let's Discuss <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
   </article>`).join('');
 document.getElementById('modal-root').innerHTML=SERVICES.map(s=>`
   <div class="overlay" id="modal-${s.id}">
